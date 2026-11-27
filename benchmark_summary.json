@@ -1,0 +1,34 @@
+{
+  "model_id": "Beeam9/ko-receipt-ppocrv5-rec",
+  "base_model": "korean_PP-OCRv5_mobile_rec",
+  "detector_paired_for_eval": "PP-OCRv6_medium_det",
+  "pdiparams_size_mb": 13.34,
+  "pdiparams_sha256": "bda92492779f64aaa44816319a09d8a743d421faf0f41510f0fbe12ed94392d7",
+  "benchmarks": {
+    "archive_val_51_single_line_cer": {
+      "baseline": 0.0197,
+      "model": 0.0168,
+      "delta_pp": -0.29
+    },
+    "archive_val_51_single_line_ns_cer": {
+      "baseline": 0.0116,
+      "model": 0.0103,
+      "delta_pp": -0.13
+    },
+    "archive_test_51_e2e_span_ns_cer": {
+      "baseline": 0.0391,
+      "model": 0.0371,
+      "delta_pp": -0.2
+    },
+    "unseen_polygon_holdout_25_cer": {
+      "baseline": 0.0462,
+      "model": 0.0412,
+      "delta_pp": -0.5
+    },
+    "unseen_polygon_holdout_25_ns_cer": {
+      "baseline": 0.032,
+      "model": 0.0315,
+      "delta_pp": -0.05
+    }
+  }
+}

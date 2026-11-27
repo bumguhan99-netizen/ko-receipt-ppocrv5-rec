@@ -1,0 +1,13 @@
+{
+  "huggingface_repo": "Beeam9/ko-receipt-ppocrv5-rec",
+  "base_model": "korean_PP-OCRv5_mobile_rec",
+  "checkpoint_stage": "b1a_phone_only/epoch_10 (initialized from wise_round2/alpha_90)",
+  "checkpoint_sha256": "338b8dc1b3940599be21dfc8b7f27d06d86e30e9c401fc90a43fae11e6f53e6a",
+  "export_pdiparams_sha256": "bda92492779f64aaa44816319a09d8a743d421faf0f41510f0fbe12ed94392d7",
+  "bn": {
+    "samples": 0,
+    "layers": 151,
+    "moving_tensors_changed": 0,
+    "preserved": true
+  }
+}
