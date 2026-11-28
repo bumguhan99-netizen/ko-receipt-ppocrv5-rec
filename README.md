@@ -5,6 +5,25 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/)
 
+## v2 모델 다운로드
+
+아래 세 파일을 같은 폴더에 저장하면 PaddleOCR의 `text_recognition_model_dir`로 사용할 수 있습니다. 저장소에서 바로 실행할 때는 `releases/v2/model`을 지정하세요.
+
+[가중치 다운로드 · 13.34 MB](https://raw.githubusercontent.com/bumguhan99-netizen/ko-receipt-ppocrv5-rec/d5887f0f3eed89e623e488710413999b848aedb3/releases/v2/model/inference.pdiparams) · [추론 그래프 다운로드](https://raw.githubusercontent.com/bumguhan99-netizen/ko-receipt-ppocrv5-rec/d5887f0f3eed89e623e488710413999b848aedb3/releases/v2/model/inference.json) · [설정·문자 사전 다운로드](https://raw.githubusercontent.com/bumguhan99-netizen/ko-receipt-ppocrv5-rec/d5887f0f3eed89e623e488710413999b848aedb3/releases/v2/model/inference.yml)
+
+## 스마트폰 영수증 인식기 4종 비교
+
+영수증 57장에서 잘라낸 동일한 1,304줄을 각 모델에 입력했습니다. 같은 크기의 공식 한국어 모델과 비교해 v2가 줄 전체를 정확히 읽은 건수는 **815줄에서 1,021줄로** 늘었습니다.
+
+| 모델 | 가중치 | 문자 오류율 ↓ | 공백 제외 문자 오류율 ↓ | 줄 완전일치율 ↑ | 숫자·쉼표 줄 완전일치 ↑ |
+|---|---:|---:|---:|---:|---:|
+| 공식 범용 PP-OCRv5 모바일 | 16.46 MB | 53.66% | 49.57% | 27.76% | 288/328 |
+| 공식 한국어 PP-OCRv5 모바일 | 13.34 MB | 7.42% | 3.73% | 62.50% | 315/328 |
+| KORIE 2차 튜닝 | 13.34 MB | 8.37% | 5.39% | 60.51% | 315/328 |
+| **스마트폰 영수증 v2** | **13.34 MB** | **3.35%** | **2.03%** | **78.30%** | **320/328** |
+
+검출기와 정산 보정을 끄고 인식기만 평가했습니다. v2 학습 자료와 이 테스트셋의 중복 여부는 확인하지 못했습니다. [평가 조건](./releases/v2/README.md) · [원시 집계 CSV](./releases/v2/benchmark.csv)
+
 > **실제 스마트폰으로 촬영한 한국어 열전사 영수증(저대비·미세 숫자·구김·다단 영수증)** 환경에서 발생하는 도메인 과적합과 미노출 매장 어휘 망각(Catastrophic Forgetting)을 해결한 경량 한국어 OCR 인식기 프로젝트입니다.
 >
 > **Hugging Face 가중치 배포**: [`Beeam9/ko-receipt-ppocrv5-rec`](https://huggingface.co/Beeam9/ko-receipt-ppocrv5-rec) (`13.34 MB` 경량 추론 모델)
