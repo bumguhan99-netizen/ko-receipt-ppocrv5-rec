@@ -1,34 +1,111 @@
 {
   "model_id": "Beeam9/ko-receipt-ppocrv5-rec",
   "base_model": "korean_PP-OCRv5_mobile_rec",
-  "detector_paired_for_eval": "PP-OCRv6_medium_det",
-  "pdiparams_size_mb": 13.34,
-  "pdiparams_sha256": "bda92492779f64aaa44816319a09d8a743d421faf0f41510f0fbe12ed94392d7",
-  "benchmarks": {
-    "archive_val_51_single_line_cer": {
-      "baseline": 0.0197,
-      "model": 0.0168,
-      "delta_pp": -0.29
+  "verified_at": "2026-12-01",
+  "v2_0": {
+    "path": "releases/v2/model",
+    "pdiparams_sha256": "1a939fe293c448ab0b5adfd586456578f2338ec4e66af7c67f3a5abdf29874ce",
+    "detector_for_eval": "PP-OCRv6_medium_det (limit_side_len=1600)",
+    "baseline": "replay_bn_frozen/epoch_12",
+    "dev_val_51_e2e_ns_cer": {
+      "note": "used for model selection during development",
+      "original_gt": {
+        "chars": 12369,
+        "baseline_edits": 455,
+        "model_edits": 440,
+        "baseline_cer": 0.0368,
+        "model_cer": 0.0356
+      },
+      "blind_gt": {
+        "chars": 12357,
+        "baseline_edits": 400,
+        "model_edits": 384,
+        "baseline_cer": 0.0324,
+        "model_cer": 0.0311,
+        "paired_bootstrap_delta_pp": -0.129,
+        "ci95_pp": [
+          -0.322,
+          0.058
+        ]
+      },
+      "unchanged_1398_lines": {
+        "chars": 11929,
+        "baseline_edits": 394,
+        "model_edits": 380
+      },
+      "seed_study_original_gt_edits": {
+        "seeds": [
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "mean": 445.4,
+        "sd": 10.4,
+        "min": 430,
+        "max": 457,
+        "model_seed42": 440
+      }
     },
-    "archive_val_51_single_line_ns_cer": {
-      "baseline": 0.0116,
-      "model": 0.0103,
-      "delta_pp": -0.13
+    "dev_holdout_28_amount_exact": {
+      "baseline": "26/28",
+      "model": "27/28",
+      "note": "GT fixed before model outputs, not yet human-verified; CI includes 0"
     },
-    "archive_test_51_e2e_span_ns_cer": {
-      "baseline": 0.0391,
-      "model": 0.0371,
-      "delta_pp": -0.2
+    "crop_training_protocol_1339": {
+      "exact": "1154/1339",
+      "em": 0.8618,
+      "cer": 0.0236
     },
-    "unseen_polygon_holdout_25_cer": {
-      "baseline": 0.0462,
-      "model": 0.0412,
-      "delta_pp": -0.5
+    "crop_check_1442_latest_gt": {
+      "exact": "1253/1442",
+      "em": 0.8689
     },
-    "unseen_polygon_holdout_25_ns_cer": {
-      "baseline": 0.032,
-      "model": 0.0315,
-      "delta_pp": -0.05
+    "ood_guard_25_auxiliary": {
+      "chars": 14121,
+      "baseline_edits": 559,
+      "model_edits": 511,
+      "wide_line_edits": [
+        300,
+        283
+      ],
+      "note": "NOT an independent test: 17 of 25 receipts share 114 field crops with ancestor KORIE Round-2 training; GT regions copied from detector; used for model selection"
+    },
+    "historical_57_receipt_comparison": {
+      "note": "excluded: 36 of 57 photos overlap v2 training (706 of 1,304 lines)"
+    }
+  },
+  "v1_0_legacy": {
+    "path": "model",
+    "pdiparams_sha256": "bda92492779f64aaa44816319a09d8a743d421faf0f41510f0fbe12ed94392d7",
+    "note": "Previous README figures for b1a_ep10. The 25-receipt holdout was used for early stopping and is not an unseen-store test.",
+    "benchmarks": {
+      "archive_val_51_single_line_cer": {
+        "baseline": 0.0197,
+        "model": 0.0168,
+        "delta_pp": -0.29
+      },
+      "archive_val_51_single_line_ns_cer": {
+        "baseline": 0.0116,
+        "model": 0.0103,
+        "delta_pp": -0.13
+      },
+      "archive_test_51_e2e_span_ns_cer": {
+        "baseline": 0.0391,
+        "model": 0.0371,
+        "delta_pp": -0.2
+      },
+      "unseen_polygon_holdout_25_cer": {
+        "baseline": 0.0462,
+        "model": 0.0412,
+        "delta_pp": -0.5
+      },
+      "unseen_polygon_holdout_25_ns_cer": {
+        "baseline": 0.032,
+        "model": 0.0315,
+        "delta_pp": -0.05
+      }
     }
   }
 }
