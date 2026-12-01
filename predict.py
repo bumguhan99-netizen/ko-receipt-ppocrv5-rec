@@ -1,8 +1,9 @@
 """End-to-End Korean Thermal Receipt OCR Inference Script.
 
 Supports both:
-  1. Bundled local weights in `./model` (zero network required once cloned)
-  2. Automatic download from Hugging Face Hub (`Beeam9/ko-receipt-ppocrv5-rec`)
+  1. Bundled v2.0 weights in `./releases/v2/model` (default)
+  2. Bundled v1.0 weights in `./model` (fallback, or pass `--rec-model-dir ./model`)
+  3. Automatic download from Hugging Face Hub (`Beeam9/ko-receipt-ppocrv5-rec`, main = v2.0)
 
 Usage:
     python predict.py receipt.jpg
@@ -19,14 +20,19 @@ from pathlib import Path
 from paddleocr import PaddleOCR
 
 DEFAULT_REPO_ID = "Beeam9/ko-receipt-ppocrv5-rec"
-BUNDLED_MODEL_DIR = Path(__file__).resolve().parent / "model"
+REPO_ROOT = Path(__file__).resolve().parent
+BUNDLED_MODEL_DIRS = (
+    REPO_ROOT / "releases" / "v2" / "model",  # v2.0 (Hugging Face main)
+    REPO_ROOT / "model",  # v1.0 (Hugging Face tag v1.0)
+)
 
 
 def resolve_recognizer_dir(rec_model_dir: str | None, repo_id: str) -> str:
     if rec_model_dir:
         return str(Path(rec_model_dir).resolve())
-    if (BUNDLED_MODEL_DIR / "inference.pdiparams").is_file():
-        return str(BUNDLED_MODEL_DIR)
+    for bundled in BUNDLED_MODEL_DIRS:
+        if (bundled / "inference.pdiparams").is_file():
+            return str(bundled)
     from huggingface_hub import snapshot_download
 
     return snapshot_download(repo_id=repo_id)
@@ -61,7 +67,7 @@ def build_ocr(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Korean Receipt OCR (PP-OCRv5 + ko-receipt-ppocrv5-rec)")
     parser.add_argument("image", help="Path to receipt image")
-    parser.add_argument("--rec-model-dir", default=None, help="Local recognizer export dir (defaults to ./model if present)")
+    parser.add_argument("--rec-model-dir", default=None, help="Local recognizer export dir (defaults to ./releases/v2/model, then ./model)")
     parser.add_argument("--repo-id", default=DEFAULT_REPO_ID, help="Hugging Face recognizer repo ID fallback")
     parser.add_argument("--det-model-name", default="PP-OCRv5_mobile_det", help="Detector model name")
     parser.add_argument("--det-model-dir", default=None, help="Optional local detector dir (e.g. PP-OCRv6_medium_det_infer)")
